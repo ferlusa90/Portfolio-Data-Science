@@ -1,0 +1,32 @@
+{
+  "name": "Vehicular.json",
+  "dataColors": [
+    "#167C76",
+    "#2857AC",
+    "#DA8541",
+    "#6D5197",
+    "#547B38",
+    "#68798A",
+    "#A74456"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#172D44",
+  "tableAccent": "#167C76",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 13,
+      "color": "#19364E"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#2D475B"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 30,
+      "color": "#173A52"
+    }
+  }
+}

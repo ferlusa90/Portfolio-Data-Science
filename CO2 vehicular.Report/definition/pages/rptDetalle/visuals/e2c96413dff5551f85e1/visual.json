@@ -1,0 +1,255 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "e2c96413dff5551f85e1",
+  "position": {
+    "x": 20,
+    "y": 324,
+    "z": 424,
+    "height": 399,
+    "width": 1240,
+    "tabOrder": 344
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Vehiculos"
+                    }
+                  },
+                  "Property": "Id"
+                }
+              },
+              "queryRef": "Vehiculos.Id",
+              "nativeQueryRef": "ID EPA"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Vehiculos"
+                    }
+                  },
+                  "Property": "Anio"
+                }
+              },
+              "queryRef": "Vehiculos.Anio",
+              "nativeQueryRef": "Año"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Vehiculos"
+                    }
+                  },
+                  "Property": "Marca"
+                }
+              },
+              "queryRef": "Vehiculos.Marca",
+              "nativeQueryRef": "Marca"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Vehiculos"
+                    }
+                  },
+                  "Property": "Modelo"
+                }
+              },
+              "queryRef": "Vehiculos.Modelo",
+              "nativeQueryRef": "Modelo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Vehiculos"
+                    }
+                  },
+                  "Property": "Motorizacion"
+                }
+              },
+              "queryRef": "Vehiculos.Motorizacion",
+              "nativeQueryRef": "Motorización"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Vehiculos"
+                    }
+                  },
+                  "Property": "Combustible"
+                }
+              },
+              "queryRef": "Vehiculos.Combustible",
+              "nativeQueryRef": "Combustible"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Vehiculos"
+                    }
+                  },
+                  "Property": "Cilindrada"
+                }
+              },
+              "queryRef": "Vehiculos.Cilindrada",
+              "nativeQueryRef": "Motor · L"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Vehiculos"
+                    }
+                  },
+                  "Property": "CO2"
+                }
+              },
+              "queryRef": "Vehiculos.CO2",
+              "nativeQueryRef": "CO₂ · g/milla"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Vehiculos"
+                  }
+                },
+                "Property": "CO2"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Configuraciones en el alcance seleccionado'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#19364E'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DCE6EB'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

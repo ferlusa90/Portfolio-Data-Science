@@ -1,0 +1,2 @@
+/// Ruta absoluta a la captura CSV local. Vacía usa la copia fechada del repositorio.
+expression RutaCSV = "" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=false]

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "CO2 vehicular"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "da1849f1-8159-4aee-a1e9-76140543cb7e"
+  }
+}

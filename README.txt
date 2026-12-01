@@ -1,3 +1,5 @@
+ARCHIVO HISTÓRICO: documentación de la primera edición. El proyecto vigente se describe en README.md.
+
 
 Desarrollado por Fernando Emmanuel Sanchez Luna Científico de Datos | Analista de Datos
 
