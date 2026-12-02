@@ -25,7 +25,7 @@ table Vehiculos
 		formatString: #,0.00
 
 	/// Cuota de eléctricos a batería entre las configuraciones visibles. No mide ventas.
-	measure 'Proporción eléctrica' = DIVIDE(CALCULATE([Configuraciones], KEEPFILTERS(Vehiculos[Motorizacion] = "Eléctrico")), [Configuraciones], 0)
+	measure 'Proporción eléctrica' = DIVIDE(COALESCE(CALCULATE([Configuraciones], KEEPFILTERS(Vehiculos[Motorizacion] = "Eléctrico")), 0), [Configuraciones])
 		formatString: 0.0%
 
 	/// Identifica el mayor valor en el mismo contexto. Los empates se ordenan por ID oficial ascendente.
@@ -35,6 +35,89 @@ table Vehiculos
 		VAR Elegido = TOPN(1, Candidatos, Vehiculos[Id], ASC)
 		RETURN
 		    CONCATENATEX(Elegido, Vehiculos[Marca] & " " & Vehiculos[Modelo] & " (" & FORMAT(Vehiculos[Anio], "0") & ")")
+
+	/// Mínimo de configuraciones con tasa informada. Por defecto: 10.
+	measure 'N mínimo por marca' = SELECTEDVALUE(Umbrales[Minimo], 10)
+		formatString: #,0
+
+	/// Configuraciones con tasa informada. En blanco por debajo del umbral.
+	measure 'N por marca' = IF([Configuraciones con CO2] >= [N mínimo por marca], [Configuraciones con CO2])
+		formatString: #,0
+
+	/// Tasa media de la marca visible en el ranking.
+	measure 'Media por marca' = IF(NOT ISBLANK([N por marca]), [CO2 medio])
+		formatString: #,0.00
+
+	/// Tasa mediana de la marca visible en el ranking.
+	measure 'Mediana por marca' = IF(NOT ISBLANK([N por marca]), [CO2 mediano])
+		formatString: #,0.00
+
+	/// Percentil 25 inclusivo de las tasas informadas.
+	measure 'P25 CO2' = IF([Configuraciones con CO2] > 0, PERCENTILEX.INC(FILTER(Vehiculos, NOT ISBLANK(Vehiculos[CO2])), Vehiculos[CO2], 0.25))
+		formatString: #,0.00
+
+	/// Percentil 75 inclusivo de las tasas informadas.
+	measure 'P75 CO2' = IF([Configuraciones con CO2] > 0, PERCENTILEX.INC(FILTER(Vehiculos, NOT ISBLANK(Vehiculos[CO2])), Vehiculos[CO2], 0.75))
+		formatString: #,0.00
+
+	/// P75 menos P25 de las tasas en contexto. Incluye ceros informados.
+	measure 'Rango intercuartílico' = IF([Configuraciones con CO2] > 0, [P75 CO2] - [P25 CO2])
+		formatString: #,0.00
+
+	/// Percentil 25 de las tasas de la marca.
+	measure 'P25 por marca' = IF(NOT ISBLANK([N por marca]), [P25 CO2])
+		formatString: #,0.00
+
+	/// Percentil 75 de las tasas de la marca.
+	measure 'P75 por marca' = IF(NOT ISBLANK([N por marca]), [P75 CO2])
+		formatString: #,0.00
+
+	/// Rango intercuartílico de la marca.
+	measure 'RIC por marca' = IF(NOT ISBLANK([N por marca]), [Rango intercuartílico])
+		formatString: #,0.00
+
+	/// La comparación requiere un único año-modelo y una única clase filtrados directamente.
+	measure 'Comparables seleccionados' = HASONEFILTER(Vehiculos[Anio]) && HASONEFILTER(Vehiculos[Clase])
+
+	/// Tamaño de cada grupo con la clase y el año seleccionados.
+	measure 'N comparable' = IF([Comparables seleccionados], [Configuraciones con CO2])
+		formatString: #,0
+
+	/// Media del grupo con el mismo año-modelo y clase.
+	measure 'Media comparable' = IF([Comparables seleccionados], [CO2 medio])
+		formatString: #,0.00
+
+	/// Mediana del grupo con el mismo año-modelo y clase.
+	measure 'Mediana comparable' = IF([Comparables seleccionados], [CO2 mediano])
+		formatString: #,0.00
+
+	/// Percentil 25 del grupo comparable.
+	measure 'P25 comparable' = IF([Comparables seleccionados], [P25 CO2])
+		formatString: #,0.00
+
+	/// Percentil 75 del grupo comparable.
+	measure 'P75 comparable' = IF([Comparables seleccionados], [P75 CO2])
+		formatString: #,0.00
+
+	/// Guía el ingreso y distingue selecciones sin datos.
+	measure 'Estado de comparables' = SWITCH(TRUE(), NOT [Comparables seleccionados], "Elegí un año-modelo y una clase para comparar", ISBLANK([Configuraciones con CO2]), "La selección no contiene tasas informadas", "Comparación dentro de la misma clase y año-modelo")
+
+	/// Resume los segmentadores seleccionados en la página actual.
+	measure 'Filtros activos' =
+		VAR EtiquetasFiltradas =
+		    FILTER(
+		        {
+		            IF(ISFILTERED(Vehiculos[Anio]), "Año: " & IF(HASONEFILTER(Vehiculos[Anio]), FORMAT(SELECTEDVALUE(Vehiculos[Anio]), "0"), "varios")),
+		            IF(ISFILTERED(Vehiculos[Marca]), "Marca: " & SELECTEDVALUE(Vehiculos[Marca], "varias")),
+		            IF(ISFILTERED(Vehiculos[Modelo]), "Modelo: " & SELECTEDVALUE(Vehiculos[Modelo], "varios")),
+		            IF(ISFILTERED(Vehiculos[Clase]), "Clase: " & SELECTEDVALUE(Vehiculos[Clase], "varias")),
+		            IF(ISFILTERED(Vehiculos[Motorizacion]), "Motor: " & SELECTEDVALUE(Vehiculos[Motorizacion], "varios")),
+		            IF(ISFILTERED(Umbrales[Minimo]), "N mínimo: " & FORMAT([N mínimo por marca], "0"))
+		        },
+		        NOT ISBLANK([Value])
+		    )
+		RETURN IF(ISEMPTY(EtiquetasFiltradas), "Sin filtros de segmentación",
+		    CONCATENATEX(EtiquetasFiltradas, [Value], " · "))
 
 	column Id
 		dataType: int64

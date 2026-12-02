@@ -1,38 +1,20 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
-  "name": "20591574a5eb5a0289aa",
+  "name": "5a113b1f20475730bda0",
   "position": {
-    "x": 780,
-    "y": 324,
-    "z": 424,
-    "height": 399,
-    "width": 480,
-    "tabOrder": 1104
+    "x": 1020,
+    "y": 201,
+    "z": 301,
+    "height": 103,
+    "width": 240,
+    "tabOrder": 1221
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "card",
     "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Vehiculos"
-                    }
-                  },
-                  "Property": "Anio"
-                }
-              },
-              "queryRef": "Vehiculos.Anio",
-              "nativeQueryRef": "Anio"
-            }
-          ]
-        },
-        "Y": {
+        "Values": {
           "projections": [
             {
               "field": {
@@ -46,28 +28,70 @@
                 }
               },
               "queryRef": "Vehiculos.Proporción eléctrica",
-              "nativeQueryRef": "Eléctricos"
+              "nativeQueryRef": "Proporción eléctrica"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Vehiculos"
-                  }
-                },
-                "Property": "Anio"
+      }
+    },
+    "objects": {
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "24D"
+                }
               }
             },
-            "direction": "Ascending"
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#123F4B'"
+                    }
+                  }
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
           }
-        ]
-      }
+        }
+      ],
+      "wordWrap": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -83,7 +107,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Eléctricos en el catálogo · % de configuraciones'"
+                  "Value": "'Eléctricos a batería (%)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
                 }
               }
             },
@@ -95,13 +126,6 @@
                       "Value": "'#19364E'"
                     }
                   }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "13D"
                 }
               }
             }
@@ -164,34 +188,6 @@
               "expr": {
                 "Literal": {
                   "Value": "8D"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "objects": {
-      "categoryAxis": [
-        {
-          "properties": {
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
                 }
               }
             }

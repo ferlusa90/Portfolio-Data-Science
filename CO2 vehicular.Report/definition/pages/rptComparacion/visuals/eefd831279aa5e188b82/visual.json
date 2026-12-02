@@ -1,38 +1,20 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
-  "name": "61304f83f7c951cc823a",
+  "name": "eefd831279aa5e188b82",
   "position": {
     "x": 20,
-    "y": 518,
-    "z": 618,
-    "height": 205,
-    "width": 608,
-    "tabOrder": 538
+    "y": 739,
+    "z": 839,
+    "height": 72,
+    "width": 1000,
+    "tabOrder": 759
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "card",
     "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Vehiculos"
-                    }
-                  },
-                  "Property": "Anio"
-                }
-              },
-              "queryRef": "Vehiculos.Anio",
-              "nativeQueryRef": "Anio"
-            }
-          ]
-        },
-        "Y": {
+        "Values": {
           "projections": [
             {
               "field": {
@@ -42,50 +24,74 @@
                       "Entity": "Vehiculos"
                     }
                   },
-                  "Property": "CO2 medio"
+                  "Property": "Filtros activos"
                 }
               },
-              "queryRef": "Vehiculos.CO2 medio",
-              "nativeQueryRef": "Media"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Vehiculos"
-                    }
-                  },
-                  "Property": "Motorizacion"
-                }
-              },
-              "queryRef": "Vehiculos.Motorizacion",
-              "nativeQueryRef": "Motorizacion"
+              "queryRef": "Vehiculos.Filtros activos",
+              "nativeQueryRef": "Filtros activos"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Vehiculos"
-                  }
-                },
-                "Property": "Anio"
+      }
+    },
+    "objects": {
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
               }
             },
-            "direction": "Ascending"
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#123F4B'"
+                    }
+                  }
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
           }
-        ]
-      }
+        }
+      ],
+      "wordWrap": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -101,7 +107,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Promedio anual por motorización · g CO₂/milla'"
+                  "Value": "'Filtros activos'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
                 }
               }
             },
@@ -113,13 +126,6 @@
                       "Value": "'#19364E'"
                     }
                   }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "13D"
                 }
               }
             }
@@ -182,34 +188,6 @@
               "expr": {
                 "Literal": {
                   "Value": "8D"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "objects": {
-      "categoryAxis": [
-        {
-          "properties": {
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
                 }
               }
             }

@@ -8,13 +8,21 @@ Esta bitácora registra cómo se pasó del PBIX original a un proyecto editable,
 | Reconstrucción del modelo, las páginas y las exportaciones | [Commit 27d1c2b](https://github.com/ferlusa90/Portfolio-Data-Science/commit/27d1c2b) |
 | Actualización de la ficha del CV y retiro de la ficha duplicada | [Commit 0d83c9d](https://github.com/ferlusa90/Curriculum_fer/commit/0d83c9d) |
 
-## Pasos de trabajo
+## Segunda edición
+
+- Se reemplazó el gráfico de proporción de eléctricos por una composición anual de todas las motorizaciones. La proporción eléctrica se conservó como KPI de la selección visible.
+- Se añadió una tabla de marcas con recuento, mediana e intervalo intercuartílico, y un umbral ajustable de N. Se agregó la página Comparables para seleccionar un único año-modelo y una clase EPA.
+- Se incorporaron el resumen de filtros y el botón de limpieza de segmentadores por página. Se explicitó en el informe que el CO₂ corresponde al combustible principal.
+- Se agregó una [consulta DAX](validacion.dax) para comprobar filtros sin filas, tasas de cero, proporción eléctrica, umbral por marca y la comparación de SUV pequeños 4WD. [Análisis ampliado](analisis.md)
+- Se configuró GitHub Actions para ejecutar los controles del catálogo y el análisis cuando cambien sus insumos.
+
+## Pasos de la reconstrucción inicial
 
 1. **Auditar el informe anterior.** Se contrastaron el CSV, el modelo cargado, la consulta M, las medidas DAX y las tres exportaciones. El CSV anterior tenía 15.301 registros de 63 marcas, mientras que el PBIX cargaba 8.487 de 13 marcas. Se detectó que la cilindrada `3.5` se importaba como `35` y que algunas tarjetas usaban filtros distintos aunque aparecieran juntas. [PBIX original](../Power%20BI/Emisiones%20Co2.pbix)
 2. **Fijar el catálogo de trabajo.** Se tomó una copia archivada de FuelEconomy.gov, con fecha de origen **16/06/2026**. Se verificó el MD5 de la descarga completa, se conservaron 13 columnas originales y se seleccionaron todos los años-modelo 2015–2026. El resultado contiene **15.455 IDs EPA únicos de 63 marcas**. [Copia archivada](https://raw.githubusercontent.com/firefly1248/hybrid-causal-inference/f30e6fd32b3cad0eec33a9ba6ec5d7de5cc0d7de/vehicles.csv) · [CSV preparado](../datos/vehiculos_2026-06-16.csv)
 3. **Reconstruir Power Query.** La consulta acepta el CSV público por defecto o una ruta local mediante `RutaCSV`. Importa UTF-8, convierte los campos numéricos con `en-US` y conserva los decimales. Clasifica la motorización con `atvType`, combustible principal y secundario. Mantiene los ceros de CO₂ y trata las tasas negativas o faltantes como nulas. [Consulta M y modelo](../CO2%20vehicular.SemanticModel/definition/tables/Vehiculos.tmdl#L112)
 4. **Unificar las medidas.** El recuento usa IDs distintos. Media, mediana y máximo usan las configuraciones visibles bajo los filtros. El máximo de Detalle muestra la marca, el modelo y el año de una configuración con esa tasa. Si hay empate, elige el menor ID EPA. Se sustituyó el gráfico «Emisión Total» por comparaciones de tasas y recuentos por grupo. [Medidas DAX](../CO2%20vehicular.SemanticModel/definition/tables/Vehiculos.tmdl#L1)
-5. **Diseñar y revisar las tres páginas.** Resumen presenta KPIs y dos series de CO₂ junto al porcentaje de eléctricos. Comparación muestra tasas y tamaños de muestra por motorización, además de la evolución y la comparación por marca. Detalle permite seleccionar marca y modelo y consultar la tabla con ID EPA. La exportación final se revisó página por página en Power BI Desktop. [PDF de tres páginas](Informe%20CO2%20vehicular.pdf)
+5. **Diseñar y revisar las tres páginas.** Resumen presenta KPIs y dos series de CO₂ junto al porcentaje de eléctricos. Comparación muestra tasas y tamaños de muestra por motorización, además de la evolución y la comparación por marca. Detalle permite seleccionar marca y modelo y consultar la tabla con ID EPA. La exportación final se revisó página por página en Power BI Desktop. [PDF del informe](Informe%20CO2%20vehicular.pdf)
 6. **Validar y publicar.** Se verificó el esquema de PBIR, se abrió el proyecto en Desktop y se actualizó primero con el CSV local y luego desde un clon limpio con `RutaCSV` vacío y acceso anónimo a GitHub. La ficha publicada en el CV enlaza al repositorio documentado. [CV en Vercel](https://curriculum-fer.vercel.app/#proyectos)
 
 ## Controles reproducibles

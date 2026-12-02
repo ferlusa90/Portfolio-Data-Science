@@ -1,0 +1,54 @@
+// Ejecutar en la vista de consultas DAX después de actualizar el proyecto.
+EVALUATE
+VAR SinDatos =
+    CALCULATE(
+        ISBLANK([Configuraciones])
+            && ISBLANK([CO2 medio])
+            && ISBLANK([Proporción eléctrica])
+            && ISBLANK([P25 CO2]),
+        Vehiculos[Marca] = "__marca_inexistente__"
+    )
+VAR Electricos =
+    CALCULATE(
+        [Configuraciones] = 1373
+            && [CO2 medio] == 0
+            && [Proporción eléctrica] == 1
+            && ISBLANK([CO2 medio positivo]),
+        Vehiculos[Motorizacion] = "Eléctrico"
+    )
+VAR Combustion =
+    CALCULATE(
+        [Configuraciones] = 11748 && [Proporción eléctrica] == 0,
+        Vehiculos[Motorizacion] = "Combustión"
+    )
+VAR PaganiPredeterminado =
+    CALCULATE(
+        [Configuraciones con CO2] = 4 && ISBLANK([N por marca]),
+        Vehiculos[Marca] = "Pagani"
+    )
+VAR PaganiConUmbralUno =
+    CALCULATE(
+        [N por marca] == 4 && [Media por marca] == 698.25,
+        Vehiculos[Marca] = "Pagani",
+        Umbrales[Minimo] = 1
+    )
+VAR MuestraComparable =
+    CALCULATE(
+        [N comparable] == 36
+            && [Mediana comparable] == 317.5
+            && [P25 comparable] == 239.25
+            && [P75 comparable] == 358,
+        Vehiculos[Anio] = 2025,
+        Vehiculos[Clase] = "Small Sport Utility Vehicle 4WD",
+        Vehiculos[Motorizacion] = "Híbrido"
+    )
+RETURN
+    UNION(
+        ROW("Caso", "Selección sin filas", "Correcto", SinDatos),
+        ROW("Caso", "Eléctrico: cero de escape, media positiva vacía y proporción 100%", "Correcto", Electricos),
+        ROW("Caso", "Combustión: proporción eléctrica cero", "Correcto", Combustion),
+        ROW("Caso", "Umbral 10 excluye Pagani", "Correcto", PaganiPredeterminado),
+        ROW("Caso", "Umbral 1 permite Pagani", "Correcto", PaganiConUmbralUno),
+        ROW("Caso", "Comparable sin selección queda vacío", "Correcto", ISBLANK([N comparable])),
+        ROW("Caso", "SUV pequeños 4WD híbridos de 2025", "Correcto", MuestraComparable)
+    )

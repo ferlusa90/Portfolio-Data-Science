@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
-  "name": "928a97ddebb756d0bbf1",
+  "name": "fe24f3274b465622b9dd",
   "position": {
-    "x": 20,
-    "y": 738,
-    "z": 838,
-    "height": 35,
-    "width": 1240,
-    "tabOrder": 758
+    "x": 18,
+    "y": 8,
+    "z": 108,
+    "height": 56,
+    "width": 1244,
+    "tabOrder": 26
   },
   "visual": {
     "visualType": "textbox",
@@ -20,11 +20,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "Fuente: FuelEconomy.gov (DOE/EPA) · Captura 16/06/2026 · Tasas de escape, sin ponderar por ventas o kilometraje.",
+                    "value": "Vehículos comparables | Misma clase y año-modelo",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
-                      "color": "#28475A"
+                      "fontSize": "25pt",
+                      "color": "#28475A",
+                      "fontWeight": "bold"
                     }
                   }
                 ]

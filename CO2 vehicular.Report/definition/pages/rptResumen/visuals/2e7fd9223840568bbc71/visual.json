@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
-  "name": "2440694272c853adbfdc",
+  "name": "2e7fd9223840568bbc71",
   "position": {
     "x": 20,
-    "y": 738,
-    "z": 838,
+    "y": 820,
+    "z": 920,
     "height": 35,
     "width": 1240,
-    "tabOrder": 758
+    "tabOrder": 840
   },
   "visual": {
     "visualType": "textbox",
@@ -20,7 +20,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Fuente: FuelEconomy.gov (DOE/EPA) · Captura 16/06/2026 · Tasas de escape, sin ponderar por ventas o kilometraje.",
+                    "value": "Fuente: FuelEconomy.gov (DOE/EPA) · Captura 16/06/2026 · CO₂ de escape del combustible principal · Sin ponderación por ventas o km.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",

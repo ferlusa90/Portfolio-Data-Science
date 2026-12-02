@@ -7,4 +7,5 @@ model Model
 		returnErrorValuesAsNull
 
 ref table Vehiculos
+ref table Umbrales
 ref expression RutaCSV

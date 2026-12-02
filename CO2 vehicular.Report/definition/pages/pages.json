@@ -3,6 +3,7 @@
   "pageOrder": [
     "rptResumen",
     "rptComparacion",
+    "rptComparables",
     "rptDetalle"
   ],
   "activePageName": "rptResumen"

@@ -1,0 +1,28 @@
+name: Validar catálogo y análisis
+
+on:
+  push:
+    paths:
+      - 'datos/**'
+      - 'scripts/**'
+      - '.github/workflows/validar-datos.yml'
+  pull_request:
+    paths:
+      - 'datos/**'
+      - 'scripts/**'
+      - '.github/workflows/validar-datos.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: python scripts/verificar_datos.py
+      - run: python scripts/analizar_catalogo.py

@@ -1,0 +1,12 @@
+/// Selección independiente del tamaño mínimo por marca.
+table Umbrales
+
+	column Minimo
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Minimo
+
+	partition Umbrales = m
+		mode: import
+		source = Table.TransformColumnTypes(#table({"Minimo"}, {{1}, {5}, {10}, {20}, {50}, {100}}), {{"Minimo", Int64.Type}})

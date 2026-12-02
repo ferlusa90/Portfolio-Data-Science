@@ -20,7 +20,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Métricas por configuración. Acotá los grupos por año-modelo, marca o clase para mejorar la comparabilidad.",
+                    "value": "Compará por año-modelo, marca o clase. El ranking usa un mínimo de 10 configuraciones por marca salvo que elijas otro.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
