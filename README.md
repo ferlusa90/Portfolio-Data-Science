@@ -4,11 +4,15 @@ Análisis de **15.455 configuraciones de 63 marcas** para los años-modelo **201
 
 [Proyecto editable en Power BI Desktop](CO2%20vehicular.pbip) · [Datos del proyecto](datos/vehiculos_2026-06-16.csv) · [Modelo y medidas](CO2%20vehicular.SemanticModel/definition/tables/Vehiculos.tmdl)
 
-[Vista previa del informe en PDF](docs/Informe%20CO2%20vehicular.pdf)
+[Vista previa del informe en PDF](docs/Informe%20CO2%20vehicular.pdf) · [Bitácora de decisiones y pruebas](docs/bitacora.md)
 
 ![Vista Resumen del informe en Power BI Desktop](docs/capturas/pagina-1.png)
 
 [Comparación](docs/capturas/pagina-2.png) · [Detalle](docs/capturas/pagina-3.png)
+
+## Qué problema resuelve
+
+El informe permite comparar la tasa de CO₂ de escape entre configuraciones vehiculares y ver cuánto cambia la composición del catálogo por año-modelo. Está pensado para revisar preguntas como qué motorizaciones registran tasas más bajas, cuántas configuraciones respaldan cada comparación y cuál es la emisión máxima dentro de una selección.
 
 ## Qué muestra el informe
 
@@ -37,9 +41,20 @@ El promedio general cae mientras cambia la composición de las configuraciones d
 
 El proyecto versiona los visuales en **PBIR** y el modelo en **TMDL**. El PBIX y las exportaciones de la primera versión se conservan como referencia histórica. El proyecto editable de arriba corresponde a estas cifras.
 
+## Estructura del repositorio
+
+| Ruta | Contenido |
+|---|---|
+| [CO2 vehicular.pbip](CO2%20vehicular.pbip) | Punto de entrada para abrir el informe editable. |
+| [CO2 vehicular.Report](CO2%20vehicular.Report) | Definiciones versionadas de las páginas y los visuales. |
+| [CO2 vehicular.SemanticModel](CO2%20vehicular.SemanticModel) | Modelo semántico, consulta Power Query, parámetro de origen y medidas DAX. |
+| [datos/](datos) | Captura fechada que carga el informe. |
+| [docs/](docs) | PDF, capturas y bitácora del trabajo. |
+| [scripts/verificar_datos.py](scripts/verificar_datos.py) | Controles del CSV y reproducción independiente de cifras. |
+
 ## Fuente, preparación y medidas
 
-**Courtesy of FuelEconomy.gov, U.S. Dept. of Energy.** Fuente primaria: [FuelEconomy.gov DOE/EPA](https://www.fueleconomy.gov/feg/download.shtml). Se utilizó una [copia archivada en un commit fijo](https://raw.githubusercontent.com/firefly1248/hybrid-causal-inference/f30e6fd32b3cad0eec33a9ba6ec5d7de5cc0d7de/vehicles.csv) de la descarga oficial, fechada por el servidor el **16/06/2026** y descargada por quien la archivó el **02/07/2026**. El MD5 del archivo completo coincide con `1d4a8e48f98e7f3c685e4d77e585f0b9`. El CSV del repositorio conserva 13 campos originales para todos los IDs 2015–2026 de esa captura. [Proveniencia de la copia](https://github.com/firefly1248/hybrid-causal-inference#data-provenance) · [Diccionario de la EPA](https://fueleconomy.gov/feg/ws/)
+**Courtesy of FuelEconomy.gov, U.S. Dept. of Energy.** La fuente primaria es FuelEconomy.gov DOE/EPA. Se utilizó una [copia archivada en un commit fijo](https://raw.githubusercontent.com/firefly1248/hybrid-causal-inference/f30e6fd32b3cad0eec33a9ba6ec5d7de5cc0d7de/vehicles.csv) de la descarga oficial, fechada por el servidor el **16/06/2026** y descargada por quien la archivó el **02/07/2026**. El MD5 del archivo completo coincide con `1d4a8e48f98e7f3c685e4d77e585f0b9`. El CSV del repositorio conserva 13 campos originales para todos los IDs 2015–2026 de esa captura. [Procedencia de la copia](https://github.com/firefly1248/hybrid-causal-inference#data-provenance) · [Descarga oficial](https://www.fueleconomy.gov/feg/download.shtml) · [Diccionario de la EPA](https://fueleconomy.gov/feg/ws/)
 
 - **Grano y fechas.** Una fila por ID de configuración EPA (`id`). `year` es el año-modelo del vehículo. Una marca y un modelo pueden aparecer varias veces por año.
 - **Power Query.** Importa el CSV en UTF-8 y usa configuración regional `en-US` para interpretar la cilindrada y el CO₂ como decimales. Los valores de CO₂ negativos o faltantes se cargan como nulos. Los ceros válidos se conservan.
@@ -50,3 +65,5 @@ El proyecto versiona los visuales en **PBIR** y el modelo en **TMDL**. El PBIX y
 ```bash
 python scripts/verificar_datos.py
 ```
+
+Como referencia para validar un refresco, el catálogo completo debe mostrar **15.455 configuraciones** y una media de **364,50 g CO₂/milla**. Con el filtro **Audi → A4 quattro**, se esperan **15 configuraciones**, una media de **328,33** y un máximo de **364 g CO₂/milla**. La bitácora incluye las consultas DAX para repetir ambos controles. [Ver bitácora](docs/bitacora.md)
